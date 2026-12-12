@@ -1,9 +1,10 @@
 import java.util.*;
-public class App {
+public class Main {
     public static void main(String[] args){
         Scanner console = new Scanner(System.in);
         boolean isRunning = true;
         while(isRunning){
+            System.out.println("\n\n");
             System.out.println("=========================================");
             System.out.println("     INTERNSHIP APPLICATION TRACKER     ");
             System.out.println("=========================================\n\n");
@@ -46,11 +47,9 @@ public class App {
                     System.out.println("Invalid option. Please select a valid option (1-6).");
                     break;
             }
-            
-
         }
-
-
         console.close();
     }
+
+
 }
