@@ -1,26 +1,25 @@
-import java.util.*;
 
 public class Application{
-    private String companyName;
+    private String company;
     private String position;
     private String status;
 
     //Constructors
     public Application() {
-        companyName = "";
+        company = "";
         position = "";
         status = "";
     }
 
-    public Application(String compName, String pos, String stat){
-        companyName = compName;
+    public Application(String comp, String pos, String stat){
+        company = comp;
         position = pos;
         status = stat;
     }
 
     // Getters
-    public String getCompanyName(){
-        return companyName;
+    public String getCompany(){
+        return company;
     }
 
     public String getPosition(){
@@ -32,8 +31,8 @@ public class Application{
     }
 
     //Setters
-    public void setCompanyName(String compName){
-        companyName = compName;
+    public void setCompanyName(String comp){
+        company = comp;
     }
 
     public void setPosition(String pos){
