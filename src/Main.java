@@ -13,8 +13,8 @@ public class Main {
 
             System.out.println("1. Add a new application");
             System.out.println("2. View all applications");
-            System.out.println("3. Search applications");
-            System.out.println("4. Update application status");
+            System.out.println("3. Filter applications");
+            System.out.println("4. Edit application");
             System.out.println("5. Delete an application");
             System.out.println("6. Exit");
 
@@ -27,7 +27,7 @@ public class Main {
             
             switch(input){
                 case 1:
-                    System.out.println("Adding a new application.\n");
+                    System.out.println("Adding an application.\n");
                     appList.addApplication();
                     break;
                 case 2:
@@ -35,16 +35,17 @@ public class Main {
                     appList.displayApplications();
                     break;
                 case 3:
-                    System.out.println("Searching applications.\n");
+                    System.out.println("Filtering applications.\n");
+                    appList.filterApplications();
                     break;
                 case 4:
-                    System.out.println("Updating application status.\n");
+                    System.out.println("Editing an application.\n");
                     break;
                 case 5:
                     System.out.println("Deleting an application.\n");
                     break;
                 case 6:
-                    System.out.println("Exiting the application.\n");
+                    System.out.println("Exiting the application tracker.\n");
                     isRunning = false;
                     break;
                 default:
