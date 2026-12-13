@@ -4,17 +4,11 @@ public class Application{
     private String position;
     private String status;
 
-    //Constructors
-    public Application() {
-        company = "";
-        position = "";
-        status = "";
-    }
-
-    public Application(String comp, String pos, String stat){
-        company = comp;
-        position = pos;
-        status = stat;
+    //Constructor
+    public Application(String company, String position, String status){
+        this.company = company;
+        this.position = position;
+        this.status = status;
     }
 
     // Getters
@@ -31,15 +25,15 @@ public class Application{
     }
 
     //Setters
-    public void setCompanyName(String comp){
-        company = comp;
+    public void setCompany(String company){
+        this.company = company;
     }
 
-    public void setPosition(String pos){
-        position = pos;
+    public void setPosition(String position){
+        this.position = position;
     }
 
-    public void setStatus(String stat){
-        status = stat;
+    public void setStatus(String status){
+        this.status = status;
     }
 }

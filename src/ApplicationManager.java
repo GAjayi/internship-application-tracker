@@ -1,15 +1,15 @@
 import java.util.*;
 
 public class ApplicationManager{
-    private ArrayList<Application> applicationList;
+    private List<Application> applicationList;
+    private Scanner console;
 
-    public ApplicationManager() {
-        applicationList = new ArrayList<Application>();
+    public ApplicationManager(Scanner console) {
+        applicationList = new ArrayList<>();
+        this.console = console;
     }
 
     public void addApplication(){
-        Scanner console = new Scanner(System.in);
-
         System.out.print("Please enter company name: ");
         String company = console.nextLine();
 
@@ -30,55 +30,58 @@ public class ApplicationManager{
         }
         else{
             System.out.println("Current Applications:");
-            Application current = new Application();
             System.out.printf("   %-30s%-30s%-30s%n", "Company", "Position", "Status");
             System.out.println("-------------------------------------------------------");
             for(int i=0; i<applicationList.size(); i++){
-                current = applicationList.get(i);
-                System.out.printf("%d. %-30s", (i+1), current.getCompany());
-                System.out.printf("%-30s", current.getPosition());
-                System.out.printf("%-30s %n", current.getStatus());
+                Application currentApplication = applicationList.get(i);
+                System.out.printf("%d. %-30s", (i+1), currentApplication.getCompany());
+                System.out.printf("%-30s", currentApplication.getPosition());
+                System.out.printf("%-30s %n", currentApplication.getStatus());
             }
         }
     }
 
     
     public void filterApplications(){
-        Scanner console = new Scanner(System.in);
         if(applicationList.isEmpty()){
             System.out.println("No applications to filter.");
         }
         else{
-            System.out.print("Please enter keyword to filter: ");
-            String keyword = console.nextLine();
-            keyword = keyword.toLowerCase();
+            String keyword = "";
+            while(keyword.equals("")){
+                System.out.print("Please enter keyword to filter: ");
+                keyword = console.nextLine();
+                keyword = keyword.trim();
+            }
+            keyword = keyword.toLowerCase(Locale.ROOT);
+            
 
             System.out.println("Filtering for " + keyword + "...\n");
 
-            Application current = new Application();
-            String currentCompany = "";
-            String currentPosition = "";
-            String currentStatus = "";
-
             System.out.printf("   %-30s%-30s%-30s%n", "Company", "Position", "Status");
             System.out.println("-------------------------------------------------------");
-
+            boolean hasMatches = false;
             for(int i =0; i<applicationList.size(); i++){
-                current = applicationList.get(i);
+                Application currentApplication = applicationList.get(i);
 
-                currentCompany = current.getCompany().toLowerCase();
-                currentPosition = current.getPosition().toLowerCase();
-                currentStatus = current.getStatus().toLowerCase();
+                String currentCompany = currentApplication.getCompany().toLowerCase(Locale.ROOT);
+                String currentPosition = currentApplication.getPosition().toLowerCase(Locale.ROOT);
+                String currentStatus = currentApplication.getStatus().toLowerCase(Locale.ROOT);
 
                 if(currentCompany.contains(keyword)|| currentPosition.contains(keyword) || currentStatus.contains(keyword)){
 
-                    System.out.printf("%d. %-30s", (i+1), current.getCompany());
-                    System.out.printf("%-30s", current.getPosition());
-                    System.out.printf("%-30s %n", current.getStatus());
+                    System.out.printf("%d. %-30s", (i+1), currentApplication.getCompany());
+                    System.out.printf("%-30s", currentApplication.getPosition());
+                    System.out.printf("%-30s %n", currentApplication.getStatus());
 
+                    hasMatches = true;
                 }
+            }
+            if(!hasMatches){
+                System.out.println("No entries match.");
             }
         }
     }
+    
     
 }

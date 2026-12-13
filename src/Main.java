@@ -3,8 +3,7 @@ public class Main {
     public static void main(String[] args){
         Scanner console = new Scanner(System.in);
         boolean isRunning = true;
-        int input = 0;
-        ApplicationManager appList = new ApplicationManager();
+        ApplicationManager applicationManager = new ApplicationManager(console);
         while(isRunning){
             System.out.println("\n\n");
             System.out.println("=========================================");
@@ -21,30 +20,31 @@ public class Main {
             System.out.print("\n\nPlease select an option (1-6): ");
 
             
-            input = console.nextInt();
+            String input = console.nextLine();
+
             System.out.println();
             System.out.println("\nYou selected option: " + input);
             
             switch(input){
-                case 1:
+                case "1":
                     System.out.println("Adding an application.\n");
-                    appList.addApplication();
+                    applicationManager.addApplication();
                     break;
-                case 2:
+                case "2":
                     System.out.println("Viewing all applications.\n");
-                    appList.displayApplications();
+                    applicationManager.displayApplications();
                     break;
-                case 3:
+                case "3":
                     System.out.println("Filtering applications.\n");
-                    appList.filterApplications();
+                    applicationManager.filterApplications();
                     break;
-                case 4:
+                case "4":
                     System.out.println("Editing an application.\n");
                     break;
-                case 5:
+                case "5":
                     System.out.println("Deleting an application.\n");
                     break;
-                case 6:
+                case "6":
                     System.out.println("Exiting the application tracker.\n");
                     isRunning = false;
                     break;
