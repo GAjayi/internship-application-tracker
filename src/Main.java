@@ -27,25 +27,26 @@ public class Main {
             
             switch(input){
                 case "1":
-                    System.out.println("Adding an application.\n");
+                    System.out.println("Adding an application...\n");
                     applicationManager.addApplication();
                     break;
                 case "2":
-                    System.out.println("Viewing all applications.\n");
+                    System.out.println("Viewing all applications...\n");
                     applicationManager.displayApplications();
                     break;
                 case "3":
-                    System.out.println("Filtering applications.\n");
+                    System.out.println("Filtering applications...\n");
                     applicationManager.filterApplications();
                     break;
                 case "4":
-                    System.out.println("Editing an application.\n");
+                    System.out.println("Editing an application...\n");
+                    applicationManager.editApplication();
                     break;
                 case "5":
-                    System.out.println("Deleting an application.\n");
+                    System.out.println("Deleting an application...\n");
                     break;
                 case "6":
-                    System.out.println("Exiting the application tracker.\n");
+                    System.out.println("Exiting the application tracker...\n");
                     isRunning = false;
                     break;
                 default:
