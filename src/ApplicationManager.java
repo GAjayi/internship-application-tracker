@@ -59,6 +59,46 @@ public class ApplicationManager{
         return confirmed;
     }
 
+    public int selectApplication(){
+        int selection = -1;
+        if(applicationList.isEmpty()){
+            System.out.println("No applications to select.");
+        }
+        else{
+            displayApplications();
+            
+            
+
+            boolean withinRange = false;
+
+            while(!withinRange){
+                String selectionString = getValidatedEntry("Please select the application number: ");
+                selection = Integer.parseInt(selectionString);
+
+                for(int i=0; i<applicationList.size(); i++){
+                
+                    if(i==(selection-1)){
+                        Application currentApplication = applicationList.get(i);
+                        System.out.printf("   %-30s%-30s%-30s%n", "Company", "Position", "Status");
+                        System.out.println("---------------------------------------------------------------------------");
+                        System.out.printf("%d. %-30s", (selection), currentApplication.getCompany());
+                        System.out.printf("%-30s", currentApplication.getPosition());
+                        System.out.printf("%-30s %n%n", currentApplication.getStatus());
+                        withinRange = true;
+                    }
+                }
+
+                if(!withinRange){
+                    System.out.println("There is no application " + selection + ". Please enter again.");
+                }
+            }
+
+            
+        }
+        return (selection-1);
+
+    }
+
     public void addApplication(){
         String company = getValidatedEntry("Please enter company name: ");
 
@@ -127,66 +167,46 @@ public class ApplicationManager{
     }
     
     public void editApplication(){
-        if(applicationList.isEmpty()){
-            System.out.println("No applications to edit.");
+        int applicationNumber = selectApplication();
+        if(applicationNumber > -1){
+            Application currentApplication = applicationList.get(applicationNumber);
+            String field = getValidatedEntry("Which field would you like to edit?: ");
+            field = field.toLowerCase(Locale.ROOT);
+            System.out.println();
+
+            if(field.equals("company")){
+                System.out.println("Editing Company...");
+                System.out.println("Current Company: " + currentApplication.getCompany());
+                String company = getValidatedEntry("Enter New Company: ");
+                currentApplication.setCompany(company);
+                applicationList.set(applicationNumber, currentApplication);
+            }
+            else if(field.equals("position")){
+                System.out.println("Editing Position...");
+                System.out.println("Current Position: " + currentApplication.getPosition());
+                String position = getValidatedEntry("Enter New Position: ");
+                currentApplication.setPosition(position);
+                applicationList.set(applicationNumber, currentApplication);
+            }
+            else if(field.equals("status")){
+                System.out.println("Editing Status...");
+                System.out.println("Current Status: " + currentApplication.getStatus());
+                String status = getValidatedEntry("Enter New Status: ");
+                currentApplication.setStatus(status);
+                applicationList.set(applicationNumber, currentApplication);
+            }
+            else{
+                System.out.println("field not found.");
+            }
+
+            System.out.println("\nEdited Application.\n");
+            System.out.printf("   %-30s%-30s%-30s%n", "Company", "Position", "Status");
+            System.out.println("---------------------------------------------------------------------------");
+            System.out.printf("%d. %-30s", (applicationNumber+1), currentApplication.getCompany());
+            System.out.printf("%-30s", currentApplication.getPosition());
+            System.out.printf("%-30s %n", currentApplication.getStatus());
         }
-        else{
-            displayApplications();
             
-            String selectionString = getValidatedEntry("Please select the application number you would like to edit: ");
-            int selection = Integer.parseInt(selectionString);
-
-            for(int i=0; i<applicationList.size(); i++){
-                
-                if(i==(selection-1)){
-                    Application currentApplication = applicationList.get(i);
-                    System.out.printf("   %-30s%-30s%-30s%n", "Company", "Position", "Status");
-                    System.out.println("---------------------------------------------------------------------------");
-                    System.out.printf("%d. %-30s", (selection), currentApplication.getCompany());
-                    System.out.printf("%-30s", currentApplication.getPosition());
-                    System.out.printf("%-30s %n%n", currentApplication.getStatus());
-
-
-                    String field = getValidatedEntry("Which field would you like to edit?: ");
-                    field = field.toLowerCase(Locale.ROOT);
-                    System.out.println();
-
-                    if(field.equals("company")){
-                        System.out.println("Editing Company...");
-                        System.out.println("Current Company: " + currentApplication.getCompany());
-                        String company = getValidatedEntry("Enter New Company: ");
-                        currentApplication.setCompany(company);
-                        applicationList.set(i, currentApplication);
-                    }
-                    else if(field.equals("position")){
-                        System.out.println("Editing Position...");
-                        System.out.println("Current Position: " + currentApplication.getPosition());
-                        String position = getValidatedEntry("Enter New Position: ");
-                        currentApplication.setPosition(position);
-                        applicationList.set(i, currentApplication);
-                    }
-                    else if(field.equals("status")){
-                        System.out.println("Editing Status...");
-                        System.out.println("Current Status: " + currentApplication.getStatus());
-                        String status = getValidatedEntry("Enter New Status: ");
-                        currentApplication.setStatus(status);
-                        applicationList.set(i, currentApplication);
-                    }
-                    else{
-                        System.out.println("field not found.");
-                    }
-
-                    System.out.println("\nEdited Application.\n");
-                    System.out.printf("   %-30s%-30s%-30s%n", "Company", "Position", "Status");
-                    System.out.println("---------------------------------------------------------------------------");
-                    System.out.printf("%d. %-30s", (selection), currentApplication.getCompany());
-                    System.out.printf("%-30s", currentApplication.getPosition());
-                    System.out.printf("%-30s %n", currentApplication.getStatus());
-                }
-            } 
-
-
-        }
     }
     
 }

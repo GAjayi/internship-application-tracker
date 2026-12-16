@@ -5,6 +5,12 @@ public class Application{
     private String status;
 
     //Constructor
+    public Application(){
+        company = "";
+        position = "";
+        status = "";
+    }
+
     public Application(String company, String position, String status){
         this.company = company;
         this.position = position;
