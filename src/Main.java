@@ -44,6 +44,7 @@ public class Main {
                     break;
                 case "5":
                     System.out.println("Deleting an application...\n");
+                    applicationManager.deleteApplication();
                     break;
                 case "6":
                     System.out.println("Exiting the application tracker...\n");

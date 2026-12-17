@@ -208,5 +208,13 @@ public class ApplicationManager{
         }
             
     }
+
+    public void deleteApplication(){
+        int applicationNumber = selectApplication();
+        if(applicationNumber > -1){
+            System.out.println("Deleting application " + (applicationNumber+1) + ".");
+            applicationList.remove(applicationNumber);
+        }
+    }
     
 }
